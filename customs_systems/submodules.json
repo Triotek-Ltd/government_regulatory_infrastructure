@@ -1,0 +1,6 @@
+{
+  "submodules": [
+    "clearance_tracking",
+    "declaration_transmission"
+  ]
+}

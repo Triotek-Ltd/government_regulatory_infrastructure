@@ -1,0 +1,27 @@
+{
+  "doc_key": "customs_document_bundle",
+  "doc_title": "Customs Document Bundle",
+  "doc_kind": "transaction",
+  "status": "draft",
+  "module_id": "customs_systems",
+  "submodule_id": "declaration_transmission",
+  "app_id": "government_regulatory_infrastructure",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "transaction",
+  "classification": {
+    "archetype": "transaction",
+    "bundle": "integration"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "integration",
+    "app": "government_regulatory_infrastructure",
+    "module": "customs_systems",
+    "submodule": "declaration_transmission",
+    "reference_doc_id": "customs_document_bundle",
+    "evidence_gaps": [
+      "document taxonomy",
+      "completeness validation rules"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "submodules": [
+    "tax_profiles",
+    "tax_submissions"
+  ]
+}

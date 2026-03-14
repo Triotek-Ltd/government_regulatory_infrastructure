@@ -1,0 +1,8 @@
+{
+  "id": "tax_profiles",
+  "title": "Tax Profiles",
+  "app_id": "government_regulatory_infrastructure",
+  "module_id": "tax_systems",
+  "type": "submodule",
+  "status": "draft"
+}

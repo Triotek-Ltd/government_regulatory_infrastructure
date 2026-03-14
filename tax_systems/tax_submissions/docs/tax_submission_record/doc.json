@@ -1,0 +1,27 @@
+{
+  "doc_key": "tax_submission_record",
+  "doc_title": "Tax Submission Record",
+  "doc_kind": "transaction",
+  "status": "draft",
+  "module_id": "tax_systems",
+  "submodule_id": "tax_submissions",
+  "app_id": "government_regulatory_infrastructure",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "transaction",
+  "classification": {
+    "archetype": "transaction",
+    "bundle": "integration"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "integration",
+    "app": "government_regulatory_infrastructure",
+    "module": "tax_systems",
+    "submodule": "tax_submissions",
+    "reference_doc_id": "tax_submission_record",
+    "evidence_gaps": [
+      "payload schema",
+      "amendment/correction handling"
+    ]
+  }
+}

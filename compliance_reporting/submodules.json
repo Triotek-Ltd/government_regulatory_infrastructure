@@ -1,0 +1,6 @@
+{
+  "submodules": [
+    "submission_exceptions",
+    "submission_transmission"
+  ]
+}

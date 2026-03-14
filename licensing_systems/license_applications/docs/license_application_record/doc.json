@@ -1,0 +1,27 @@
+{
+  "doc_key": "license_application_record",
+  "doc_title": "License Application Record",
+  "doc_kind": "transaction",
+  "status": "draft",
+  "module_id": "licensing_systems",
+  "submodule_id": "license_applications",
+  "app_id": "government_regulatory_infrastructure",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "transaction",
+  "classification": {
+    "archetype": "transaction",
+    "bundle": "integration"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "integration",
+    "app": "government_regulatory_infrastructure",
+    "module": "licensing_systems",
+    "submodule": "license_applications",
+    "reference_doc_id": "license_application_record",
+    "evidence_gaps": [
+      "application-document bundle",
+      "fee/refund handling"
+    ]
+  }
+}

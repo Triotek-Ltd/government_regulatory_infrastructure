@@ -1,0 +1,8 @@
+{
+  "modules": [
+    "compliance_reporting",
+    "customs_systems",
+    "licensing_systems",
+    "tax_systems"
+  ]
+}

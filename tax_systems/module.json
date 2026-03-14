@@ -1,0 +1,8 @@
+{
+  "id": "tax_systems",
+  "title": "Tax Systems",
+  "app_id": "government_regulatory_infrastructure",
+  "type": "module",
+  "status": "draft",
+  "supports_submodules": true
+}

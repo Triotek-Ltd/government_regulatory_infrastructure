@@ -1,0 +1,27 @@
+{
+  "doc_key": "submission_error_case",
+  "doc_title": "Submission Error Case",
+  "doc_kind": "workflow_case",
+  "status": "draft",
+  "module_id": "compliance_reporting",
+  "submodule_id": "submission_exceptions",
+  "app_id": "government_regulatory_infrastructure",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "workflow_case",
+  "classification": {
+    "archetype": "workflow_case",
+    "bundle": "integration"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "integration",
+    "app": "government_regulatory_infrastructure",
+    "module": "compliance_reporting",
+    "submodule": "submission_exceptions",
+    "reference_doc_id": "submission_error_case",
+    "evidence_gaps": [
+      "remediation taxonomy",
+      "automated retry policy"
+    ]
+  }
+}
