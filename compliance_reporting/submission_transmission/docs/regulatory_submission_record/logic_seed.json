@@ -68,7 +68,10 @@
       "party": "primary_party",
       "currency": "currency_code",
       "total_amount": "total_amount",
-      "submission_status": "status_flag"
+      "submission_status": "status_flag",
+      "related_submission_acknowledgement": "relation_collection",
+      "related_submission_error_case": "relation_collection",
+      "related_regulatory_filing": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -108,7 +111,39 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "submission_acknowledgement",
+        "submission_error_case",
+        "regulatory_filing"
+      ],
+      "borrowed_fields": [
+        "authority/program context from compliance or ecosystem filing docs"
+      ],
+      "inferred_roles": [
+        "compliance officer",
+        "case owner"
+      ]
+    },
+    "actors": [
+      "compliance officer",
+      "case owner"
+    ],
+    "action_actors": {
+      "create": [
+        "compliance officer"
+      ],
+      "submit": [
+        "compliance officer"
+      ],
+      "archive": [
+        "case owner"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "submission_acknowledgement",
     "submission_error_case",

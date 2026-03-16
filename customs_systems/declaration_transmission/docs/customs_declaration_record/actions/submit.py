@@ -8,7 +8,7 @@ ACTION_ID = "submit"
 ACTION_RULE = {'allowed_in_states': ['draft', 'submitted', 'in_review', 'cleared', 'held', 'rejected'], 'transitions_to': 'submitted'}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['clearance_status_event', 'customs_document_bundle', 'shipment_record', 'freight_booking'], 'borrowed_fields': ['shipment/cargo context from logistics docs', 'authority context from customs profile setup'], 'inferred_roles': ['operations coordinator']}, 'actors': ['operations coordinator'], 'action_actors': {'create': ['operations coordinator'], 'submit': ['operations coordinator'], 'update': ['operations coordinator'], 'reject': ['operations coordinator'], 'archive': ['operations coordinator']}}
 
 def handle_submit(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

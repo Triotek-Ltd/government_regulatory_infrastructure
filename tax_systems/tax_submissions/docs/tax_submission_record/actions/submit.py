@@ -8,7 +8,7 @@ ACTION_ID = "submit"
 ACTION_RULE = {'allowed_in_states': ['draft', 'submitted', 'accepted', 'rejected', 'filed'], 'transitions_to': 'submitted'}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['tax_integration_profile', 'tax_response_record', 'regulatory_filing'], 'borrowed_fields': ['authority/jurisdiction from tax_integration_profile', 'filing context from compliance docs where linked'], 'inferred_roles': ['compliance officer']}, 'actors': ['compliance officer'], 'action_actors': {'create': ['compliance officer'], 'submit': ['compliance officer'], 'reject': ['compliance officer'], 'archive': ['compliance officer']}}
 
 def handle_submit(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

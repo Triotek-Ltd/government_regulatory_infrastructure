@@ -11,7 +11,7 @@ TERMINAL_STATES = ['archived']
 ACTION_RULES = {'create': {'allowed_in_states': ['draft', 'submitted', 'acknowledged', 'rejected', 'completed', 'escalated'], 'transitions_to': None}, 'submit': {'allowed_in_states': ['draft', 'submitted', 'acknowledged', 'rejected', 'completed', 'escalated'], 'transitions_to': 'submitted'}, 'retry': {'allowed_in_states': ['draft', 'submitted', 'acknowledged', 'rejected', 'completed', 'escalated'], 'transitions_to': None}, 'complete': {'allowed_in_states': ['draft', 'submitted', 'acknowledged', 'rejected', 'completed', 'escalated'], 'transitions_to': None}, 'escalate': {'allowed_in_states': ['draft', 'submitted', 'acknowledged', 'rejected', 'completed', 'escalated'], 'transitions_to': 'escalated'}, 'archive': {'allowed_in_states': ['draft', 'submitted', 'acknowledged', 'rejected', 'completed', 'escalated'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['submission_acknowledgement', 'submission_error_case', 'regulatory_filing'], 'borrowed_fields': ['authority/program context from compliance or ecosystem filing docs'], 'inferred_roles': ['compliance officer', 'case owner']}, 'actors': ['compliance officer', 'case owner'], 'action_actors': {'create': ['compliance officer'], 'submit': ['compliance officer'], 'archive': ['case owner']}}
 
 class WorkflowService:
     def allowed_actions_for_state(self, state: str | None) -> list[str]:

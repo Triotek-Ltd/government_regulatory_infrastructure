@@ -8,7 +8,7 @@ ACTION_ID = "investigate"
 ACTION_RULE = {'allowed_in_states': ['opened', 'investigating', 'corrected', 'retried'], 'transitions_to': None}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['regulatory_submission_record', 'submission_acknowledgement'], 'borrowed_fields': ['submission context', 'error summary from linked records'], 'inferred_roles': ['compliance officer', 'case owner']}, 'actors': ['compliance officer', 'case owner'], 'action_actors': {'create': ['compliance officer'], 'assign': ['compliance officer'], 'close': ['case owner'], 'archive': ['case owner']}}
 
 def handle_investigate(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

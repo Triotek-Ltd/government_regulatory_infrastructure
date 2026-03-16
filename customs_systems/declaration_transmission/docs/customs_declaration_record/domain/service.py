@@ -5,9 +5,11 @@ from __future__ import annotations
 
 ARCHETYPE_PROFILE = {'workflow_profile': {'mode': 'transaction_flow', 'supports_submission': True}, 'reporting_profile': {'supports_snapshots': True, 'supports_outputs': True}, 'integration_profile': {'external_sync_enabled': True, 'tracks_external_refs': True}, 'lifecycle_states': ['draft', 'submitted', 'in_review', 'cleared', 'held', 'rejected', 'archived'], 'is_transactional': True}
 
-CONTRACT = {'title_field': 'title', 'status_field': 'workflow_state', 'reference_field': 'reference_no', 'required_fields': ['title', 'workflow_state', 'transaction_date'], 'field_purposes': {'workflow_state': 'lifecycle_state', 'transaction_date': 'transaction_date', 'party': 'primary_party', 'currency': 'currency_code', 'total_amount': 'total_amount', 'declaration_status': 'status_flag'}, 'search_fields': ['title', 'reference_no', 'description', 'declaration_code', 'declaration_type', 'shipment_goods_reference'], 'list_columns': ['title', 'reference_no', 'transaction_date', 'party', 'total_amount', 'workflow_state'], 'initial_state': 'draft', 'lifecycle_states': ['draft', 'submitted', 'in_review', 'cleared', 'held', 'rejected', 'archived'], 'terminal_states': ['archived'], 'action_targets': {'create': None, 'submit': 'submitted', 'update': None, 'clear': None, 'hold': None, 'reject': 'rejected', 'archive': 'archived'}}
+CONTRACT = {'title_field': 'title', 'status_field': 'workflow_state', 'reference_field': 'reference_no', 'required_fields': ['title', 'workflow_state', 'transaction_date'], 'field_purposes': {'workflow_state': 'lifecycle_state', 'transaction_date': 'transaction_date', 'party': 'primary_party', 'currency': 'currency_code', 'total_amount': 'total_amount', 'declaration_status': 'status_flag', 'related_clearance_status_event': 'relation_collection', 'related_customs_document_bundle': 'relation_collection', 'related_shipment_record': 'relation_collection', 'related_freight_booking': 'relation_collection'}, 'search_fields': ['title', 'reference_no', 'description', 'declaration_code', 'declaration_type', 'shipment_goods_reference'], 'list_columns': ['title', 'reference_no', 'transaction_date', 'party', 'total_amount', 'workflow_state'], 'initial_state': 'draft', 'lifecycle_states': ['draft', 'submitted', 'in_review', 'cleared', 'held', 'rejected', 'archived'], 'terminal_states': ['archived'], 'action_targets': {'create': None, 'submit': 'submitted', 'update': None, 'clear': None, 'hold': None, 'reject': 'rejected', 'archive': 'archived'}}
 
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['clearance_status_event', 'customs_document_bundle', 'shipment_record', 'freight_booking'], 'borrowed_fields': ['shipment/cargo context from logistics docs', 'authority context from customs profile setup'], 'inferred_roles': ['operations coordinator']}, 'actors': ['operations coordinator'], 'action_actors': {'create': ['operations coordinator'], 'submit': ['operations coordinator'], 'update': ['operations coordinator'], 'reject': ['operations coordinator'], 'archive': ['operations coordinator']}}
+
+SIDE_EFFECT_HINTS = {'downstream_effects': [], 'related_docs': ['clearance_status_event', 'customs_document_bundle', 'shipment_record', 'freight_booking'], 'action_targets': {'create': None, 'submit': 'submitted', 'update': None, 'clear': None, 'hold': None, 'reject': 'rejected', 'archive': 'archived'}, 'action_side_effects_file': 'side_effects.json'}
 
 class DomainService:
     doc_id = "customs_declaration_record"
@@ -63,12 +65,28 @@ class DomainService:
     def after_update(self, instance, serialized_data: dict, context: dict | None = None) -> dict:
         return serialized_data
 
+    def after_action(
+        self,
+        instance,
+        action_id: str,
+        payload: dict,
+        action_result: dict,
+        context: dict | None = None,
+    ) -> dict:
+        return {
+            "updates": {},
+            "side_effects": [],
+        }
+
     def shape_retrieve_data(self, instance, serialized_data: dict, context: dict | None = None) -> dict:
         serialized_data.setdefault("_business_capabilities", self.business_capabilities())
         return serialized_data
 
     def workflow_objective(self) -> str | None:
         return WORKFLOW_HINTS.get("business_objective")
+
+    def side_effect_hints(self) -> dict:
+        return SIDE_EFFECT_HINTS
 
     def business_capabilities(self) -> dict:
         return {

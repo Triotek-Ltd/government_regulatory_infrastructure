@@ -1,7 +1,7 @@
 {
   "docs": [
     "license_application_record",
-    "license_status_event",
-    "license_integration_profile"
+    "license_integration_profile",
+    "license_status_event"
   ]
 }

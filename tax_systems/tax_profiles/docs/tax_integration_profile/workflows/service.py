@@ -11,7 +11,7 @@ TERMINAL_STATES = ['archived']
 ACTION_RULES = {'create': {'allowed_in_states': ['draft', 'verified', 'active'], 'transitions_to': None}, 'verify': {'allowed_in_states': ['draft', 'verified', 'active'], 'transitions_to': None}, 'activate': {'allowed_in_states': ['draft'], 'transitions_to': 'active'}, 'disable': {'allowed_in_states': ['draft', 'verified', 'active'], 'transitions_to': None}, 'archive': {'allowed_in_states': ['draft', 'verified', 'active'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['tax_submission_record', 'tax_response_record'], 'borrowed_fields': ['taxpayer/authority context from compliance or finance setup where linked'], 'inferred_roles': ['compliance officer']}, 'actors': ['compliance officer'], 'action_actors': {'create': ['compliance officer'], 'verify': ['compliance officer'], 'activate': ['compliance officer'], 'archive': ['compliance officer']}}
 
 class WorkflowService:
     def allowed_actions_for_state(self, state: str | None) -> list[str]:

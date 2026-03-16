@@ -11,7 +11,7 @@ TERMINAL_STATES = ['archived']
 ACTION_RULES = {'create': {'allowed_in_states': ['draft', 'submitted', 'accepted', 'rejected', 'filed'], 'transitions_to': None}, 'submit': {'allowed_in_states': ['draft', 'submitted', 'accepted', 'rejected', 'filed'], 'transitions_to': 'submitted'}, 'retry': {'allowed_in_states': ['draft', 'submitted', 'accepted', 'rejected', 'filed'], 'transitions_to': None}, 'accept': {'allowed_in_states': ['draft', 'submitted', 'accepted', 'rejected', 'filed'], 'transitions_to': None}, 'reject': {'allowed_in_states': ['draft', 'submitted', 'accepted', 'rejected', 'filed'], 'transitions_to': 'rejected'}, 'archive': {'allowed_in_states': ['draft', 'submitted', 'accepted', 'rejected', 'filed'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['tax_integration_profile', 'tax_response_record', 'regulatory_filing'], 'borrowed_fields': ['authority/jurisdiction from tax_integration_profile', 'filing context from compliance docs where linked'], 'inferred_roles': ['compliance officer']}, 'actors': ['compliance officer'], 'action_actors': {'create': ['compliance officer'], 'submit': ['compliance officer'], 'reject': ['compliance officer'], 'archive': ['compliance officer']}}
 
 class WorkflowService:
     def allowed_actions_for_state(self, state: str | None) -> list[str]:

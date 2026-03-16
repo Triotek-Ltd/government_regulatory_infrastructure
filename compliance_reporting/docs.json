@@ -1,7 +1,7 @@
 {
   "docs": [
-    "submission_error_case",
     "regulatory_submission_record",
-    "submission_acknowledgement"
+    "submission_acknowledgement",
+    "submission_error_case"
   ]
 }

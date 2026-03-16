@@ -8,7 +8,7 @@ ACTION_ID = "archive"
 ACTION_RULE = {'allowed_in_states': ['received', 'normalized', 'linked'], 'transitions_to': 'archived'}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['customs_declaration_record', 'customs_document_bundle', 'tracking_record'], 'borrowed_fields': ['declaration', 'shipment context from linked records'], 'inferred_roles': ['operations coordinator']}, 'actors': ['operations coordinator'], 'action_actors': {'record': ['operations coordinator'], 'archive': ['operations coordinator']}}
 
 def handle_archive(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

@@ -69,7 +69,11 @@
       "party": "primary_party",
       "currency": "currency_code",
       "total_amount": "total_amount",
-      "declaration_status": "status_flag"
+      "declaration_status": "status_flag",
+      "related_clearance_status_event": "relation_collection",
+      "related_customs_document_bundle": "relation_collection",
+      "related_shipment_record": "relation_collection",
+      "related_freight_booking": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -110,7 +114,45 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "clearance_status_event",
+        "customs_document_bundle",
+        "shipment_record",
+        "freight_booking"
+      ],
+      "borrowed_fields": [
+        "shipment/cargo context from logistics docs",
+        "authority context from customs profile setup"
+      ],
+      "inferred_roles": [
+        "operations coordinator"
+      ]
+    },
+    "actors": [
+      "operations coordinator"
+    ],
+    "action_actors": {
+      "create": [
+        "operations coordinator"
+      ],
+      "submit": [
+        "operations coordinator"
+      ],
+      "update": [
+        "operations coordinator"
+      ],
+      "reject": [
+        "operations coordinator"
+      ],
+      "archive": [
+        "operations coordinator"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "clearance_status_event",
     "customs_document_bundle",

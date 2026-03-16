@@ -66,7 +66,10 @@
       "party": "primary_party",
       "currency": "currency_code",
       "total_amount": "total_amount",
-      "filing_status": "status_flag"
+      "filing_status": "status_flag",
+      "related_tax_integration_profile": "relation_collection",
+      "related_tax_response_record": "relation_collection",
+      "related_regulatory_filing": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -105,7 +108,41 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "tax_integration_profile",
+        "tax_response_record",
+        "regulatory_filing"
+      ],
+      "borrowed_fields": [
+        "authority/jurisdiction from tax_integration_profile",
+        "filing context from compliance docs where linked"
+      ],
+      "inferred_roles": [
+        "compliance officer"
+      ]
+    },
+    "actors": [
+      "compliance officer"
+    ],
+    "action_actors": {
+      "create": [
+        "compliance officer"
+      ],
+      "submit": [
+        "compliance officer"
+      ],
+      "reject": [
+        "compliance officer"
+      ],
+      "archive": [
+        "compliance officer"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "tax_integration_profile",
     "tax_response_record",

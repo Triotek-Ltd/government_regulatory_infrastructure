@@ -57,7 +57,9 @@
     "field_purposes": {
       "workflow_state": "lifecycle_state",
       "posting_date": "posting_date",
-      "normalized_status": "status_flag"
+      "normalized_status": "status_flag",
+      "related_license_application_record": "relation_collection",
+      "related_license_integration_profile": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -91,6 +93,8 @@
     }
   },
   "workflow_hints": {},
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "license_application_record",
     "license_integration_profile"

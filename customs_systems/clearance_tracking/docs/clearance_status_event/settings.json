@@ -28,7 +28,26 @@
       "show_in_related_panel": true
     }
   ],
-  "lookup_rules": [],
+  "lookup_rules": [
+    {
+      "field_id": "related_customs_declaration_record",
+      "doc_id": "customs_declaration_record",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_customs_document_bundle",
+      "doc_id": "customs_document_bundle",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_tracking_record",
+      "doc_id": "tracking_record",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    }
+  ],
   "fetch_rules": [],
   "reference_map": {
     "primary_reference_field": "reference_no",
@@ -36,7 +55,11 @@
   },
   "relation_rules": {
     "parent_doc": null,
-    "child_docs": [],
+    "child_docs": [
+      "customs_declaration_record",
+      "customs_document_bundle",
+      "tracking_record"
+    ],
     "show_related_panel": true
   },
   "borrowed_fields": [
@@ -60,6 +83,34 @@
   "runtime_hints": {
     "doc_key": "clearance_status_event",
     "supports_related_lookup": true,
-    "supports_fetch_rules": true
+    "supports_fetch_rules": true,
+    "workflow_hints": {
+      "relation_context": {
+        "related_docs": [
+          "customs_declaration_record",
+          "customs_document_bundle",
+          "tracking_record"
+        ],
+        "borrowed_fields": [
+          "declaration",
+          "shipment context from linked records"
+        ],
+        "inferred_roles": [
+          "operations coordinator"
+        ]
+      },
+      "actors": [
+        "operations coordinator"
+      ],
+      "action_actors": {
+        "record": [
+          "operations coordinator"
+        ],
+        "archive": [
+          "operations coordinator"
+        ]
+      }
+    },
+    "action_side_effects_file": "side_effects.json"
   }
 }

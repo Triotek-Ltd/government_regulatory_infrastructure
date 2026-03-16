@@ -57,7 +57,10 @@
     "field_purposes": {
       "workflow_state": "lifecycle_state",
       "posting_date": "posting_date",
-      "normalized_status": "status_flag"
+      "normalized_status": "status_flag",
+      "related_customs_declaration_record": "relation_collection",
+      "related_customs_document_bundle": "relation_collection",
+      "related_tracking_record": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -90,7 +93,35 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "customs_declaration_record",
+        "customs_document_bundle",
+        "tracking_record"
+      ],
+      "borrowed_fields": [
+        "declaration",
+        "shipment context from linked records"
+      ],
+      "inferred_roles": [
+        "operations coordinator"
+      ]
+    },
+    "actors": [
+      "operations coordinator"
+    ],
+    "action_actors": {
+      "record": [
+        "operations coordinator"
+      ],
+      "archive": [
+        "operations coordinator"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "customs_declaration_record",
     "customs_document_bundle",
